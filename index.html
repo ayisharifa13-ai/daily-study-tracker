@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- NEW: makes the page fit phone screens properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Study Tracker</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      min-height: 100vh;
+      background: #eef2f7;
+      font-family: Inter, system-ui, Arial, sans-serif;
+      color: #1f2937;
+    }
+
+    /* The white card in the middle */
+    .card {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px 24px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    /* Input box and Add button in one row */
+    .add-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    #taskInput {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    #taskInput:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    /* Add button */
+    #addBtn {
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 600;
+      color: #ffffff;
+      background: #4f46e5;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    #addBtn:hover {
+      background: #4338ca;
+    }
+
+    #addBtn:active {
+      transform: scale(0.97);
+    }
+
+    /* Task list */
+    #taskList {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+    }
+
+    #taskList li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+    }
+
+    #taskList input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #4f46e5;
+      cursor: pointer;
+    }
+
+    #taskList span {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    /* Completed tasks */
+    .done {
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+
+    /* Delete button */
+    #taskList button {
+      padding: 6px 12px;
+      font-size: 0.875rem;
+      font-family: inherit;
+      color: #b91c1c;
+      background: #fee2e2;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    #taskList button:hover {
+      background: #fecaca;
+    }
+
+    /* Small phones */
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+      .card {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Daily Study Tracker</h1>
+
+    <div class="add-row">
+      <input type="text" id="taskInput" placeholder="What will you study?">
+      <button id="addBtn">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+
+    addBtn.addEventListener("click", function () {
+      const text = taskInput.value.trim();
+
+      if (text === "") {
+        return;
+      }
+
+      const li = document.createElement("li");
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+
+      const label = document.createElement("span");
+      label.textContent = " " + text + " ";
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+
+      checkbox.addEventListener("change", function () {
+        label.classList.toggle("done", checkbox.checked);
+      });
+
+      deleteBtn.addEventListener("click", function () {
+        li.remove();
+      });
+
+      li.appendChild(checkbox);
+      li.appendChild(label);
+      li.appendChild(deleteBtn);
+      taskList.appendChild(li);
+
+      taskInput.value = "";
+    });
+  </script>
+</body>
+</html>
